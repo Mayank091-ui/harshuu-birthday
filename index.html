@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Harshuu ❤️</title>
+
+<!-- Cursive Handwritten Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0; padding:0; box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1b0f2e,#07030f 65%);
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  padding:20px; overflow-x:hidden; color:#f5efe6;
+}
+
+/* Candlelight flicker */
+body::before{
+  content:""; position:fixed; inset:0;
+  background:radial-gradient(circle at 30% 30%, rgba(255,200,120,0.12), transparent 60%);
+  animation:flicker 4s infinite alternate ease-in-out; pointer-events:none;
+}
+@keyframes flicker{
+  from{opacity:0.6;transform:translate(-5px,-5px);}
+  to{opacity:0.9;transform:translate(5px,5px);}
+}
+
+h1{
+  font-family:"Playfair Display",serif;
+  font-size:2rem;
+  color:#e8cfa8;
+  margin-top:20px;
+  letter-spacing:1px;
+}
+
+#countdown{
+  font-family:"Playfair Display",serif;
+  font-size:4rem;
+  margin:25px 0;
+  color:#fff3dc;
+}
+
+/* Balloons */
+.balloon{
+  position:fixed; bottom:-120px; width:28px; height:42px;
+  border-radius:50%; background:linear-gradient(145deg,#e8cfa8,#d1a673);
+  animation:floatUp linear forwards; opacity:0.9;
+}
+.balloon::after{
+  content:""; position:absolute; width:2px; height:26px; background:rgba(255,255,255,0.3);
+  left:50%; top:42px; transform:translateX(-50%);
+}
+@keyframes floatUp{ to{transform:translateY(-120vh);opacity:0;} }
+
+/* Book */
+.book{ width:95%; max-width:380px; perspective:1800px; display:none; margin-top:10px; }
+
+/* Pages */
+.page{
+  position:absolute; width:100%;
+  background: linear-gradient(180deg,#f7ecd6,#efe1c4);
+  border-radius:20px; padding:26px;
+  box-shadow: inset 0 0 30px rgba(120,80,40,0.15),0 25px 60px rgba(0,0,0,0.8);
+  transform-origin:left; transition:transform 1s ease, opacity 0.6s;
+  border:1px solid rgba(120,80,40,0.25);
+}
+.page h2{ font-family:"Great Vibes",cursive; font-size:2.4rem; color:#7a4a1d; margin-bottom:12px; }
+.message{ font-family:"Great Vibes",cursive; font-size:1.5rem; line-height:1.8; color:#4a2b12; }
+.page.flipped{ transform:rotateY(-180deg); opacity:0; }
+
+.tap{ margin-top:15px; font-family:"Playfair Display",serif; font-size:0.85rem; color:#bfae8a; }
+
+/* Proposal */
+.ring{ font-size:3rem; margin:10px 0; animation:pulse 1.6s infinite; }
+@keyframes pulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.25);} }
+.buttons{ margin-top:20px; }
+.buttons button{
+  border:none; padding:12px 26px; font-family:"Playfair Display",serif; font-size:1rem;
+  border-radius:40px; margin:8px; cursor:pointer;
+  background:linear-gradient(145deg,#e8cfa8,#d1a673);
+  color:#4a2b12; box-shadow:0 0 20px rgba(232,207,168,0.7); transition:transform 0.2s;
+}
+.buttons button:hover{ transform:scale(1.05); }
+.answer{ display:none; margin-top:20px; font-family:"Great Vibes",cursive; font-size:2.2rem; color:#7a4a1d; }
+
+/* Floating hearts */
+.heart{ position:fixed; pointer-events:none; font-size:24px; }
+</style>
+</head>
+
+<body>
+
+<h1>Birthday Countdown</h1>
+<div id="countdown">10</div>
+
+<div class="book" id="book">
+
+  <!-- Page 1 -->
+  <div class="page">
+    <h2>Happy Birthday, Harshuu!</h2>
+    <p class="message">
+      Happy Birthday, my beautiful Harshuu! Today is all about you, and I want to tell you just how much you mean to me. You are not just my girlfriend—you are my world, my safe place, and the most precious part of my life.
+    </p>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page">
+    <h2>My Happiness</h2>
+    <p class="message">
+      Every time I see your smile, hear your laugh, or feel your presence, my heart feels fuller and lighter. You make even ordinary days magical. Your kindness and warmth make every moment unforgettable.
+    </p>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page">
+    <h2>My Love</h2>
+    <p class="message">
+      Harshuu, you are my happiness, my comfort, and my strength. I love everything about you—your quirks, your gentle heart, the way you understand me without words, and the way you make me feel like the luckiest person alive.
+    </p>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page">
+    <h2>My Whole World</h2>
+    <p class="message">
+      I want you to know that you are deeply cherished, valued, and loved beyond measure. You are my entire world, the center of my universe, and the one I want to laugh, dream, and grow with forever.
+    </p>
+  </div>
+
+  <!-- Page 5: Proposal -->
+  <div class="page">
+    <h2>One Question…</h2>
+    <div class="ring">💍</div>
+    <p class="message">Will you marry me, Harshuu?</p>
+
+    <div class="buttons">
+      <button onclick="sayYes()">Yes 🤍</button>
+      <button onclick="sayYes()">Of course, always ✨</button>
+    </div>
+
+    <div class="answer" id="answer">
+      Forever begins now 🤍
+    </div>
+  </div>
+
+</div>
+
+<p class="tap" id="tapText" style="display:none;">Tap to turn the pages</p>
+
+<audio id="music" src="birthday.mp3"></audio>
+
+<script>
+let count=10;
+const countdown=document.getElementById("countdown");
+const book=document.getElementById("book");
+const pages=document.querySelectorAll(".page");
+const tapText=document.getElementById("tapText");
+const music=document.getElementById("music");
+let currentPage=0;
+
+const timer=setInterval(()=>{
+  count--;
+  countdown.textContent=count;
+  if(count===0){
+    clearInterval(timer);
+    countdown.textContent="Happy Birthday 🤍";
+    book.style.display="block";
+    tapText.style.display="block";
+    music.play();
+    pages.forEach((p,i)=>p.style.zIndex=pages.length-i);
+    releaseBalloons();
+  }
+},1000);
+
+book.addEventListener("click",()=>{
+  if(currentPage<pages.length-1){
+    pages[currentPage].classList.add("flipped");
+    currentPage++;
+  }
+});
+
+function releaseBalloons(){
+  for(let i=0;i<12;i++){
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.animationDuration=(6+Math.random()*4)+"s";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),10000);
+  }
+}
+
+function sayYes(){
+  document.querySelector(".buttons").style.display="none";
+  document.getElementById("answer").style.display="block";
+
+  for(let i=0;i<55;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="🤍";
+    h.style.left="50%";
+    h.style.top="50%";
+
+    const angle=Math.random()*2*Math.PI;
+    const dist=120+Math.random()*180;
+    const x=Math.cos(angle)*dist;
+    const y=Math.sin(angle)*dist;
+
+    h.animate([
+      {transform:"translate(0,0)",opacity:1},
+      {transform:`translate(${x}px,${y}px)`,opacity:0}
+    ],{duration:1800,easing:"ease-out"});
+
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1800);
+  }
+}
+
+// Floating hearts continuously
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className='heart';
+  heart.innerText='🤍';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.fontSize=(14+Math.random()*20)+'px';
+  document.body.appendChild(heart);
+  const duration = 5000 + Math.random()*3000;
+  heart.style.animationDuration = duration + 'ms';
+  setTimeout(()=>heart.remove(),duration);
+}
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
